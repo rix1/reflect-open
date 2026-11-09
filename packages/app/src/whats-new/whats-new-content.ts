@@ -55,6 +55,12 @@ export const WHATS_NEW: Readonly<Record<string, readonly WhatsNewItem[]>> = {
       body: 'Browse shortcuts by category or search by action or key combination.',
       platforms: ['darwin', 'windows', 'linux'],
     },
+    {
+      id: 'sidebar-shortcuts',
+      title: 'Sidebar shortcuts',
+      body: 'Press ⌘6–⌘9 to open your first four pinned notes, and hold ⌘ to see the shortcut beside every sidebar item.',
+      platforms: ['darwin', 'windows', 'linux'],
+    },
   ],
   '0.22.0': [
     {
@@ -316,11 +322,6 @@ export const WHATS_NEW: Readonly<Record<string, readonly WhatsNewItem[]>> = {
       title: 'Save pages from Safari',
       body: 'Turn on Reflect Capture in Safari Settings to save pages to your daily note.',
       platforms: ['darwin'],
-    },
-    {
-      title: 'Sidebar shortcuts',
-      body: 'Press ⌘6–⌘9 to open your first four pinned notes, and hold ⌘ to see the shortcut beside every sidebar item.',
-      platforms: ['desktop'],
     },
   ],
 }
