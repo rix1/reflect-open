@@ -34,6 +34,7 @@ export type AppCommandId =
   | 'audioMemo.toggle'
   | 'theme.toggle'
   | 'sidebar.toggle'
+  | 'view.toggleFocusMode'
   | 'settings.open'
   | 'whatsNew.show'
   | 'update.check'
@@ -320,6 +321,11 @@ export const APP_COMMANDS = {
     target: 'main-window',
     keywords: ['collapse', 'expand', 'navigation', 'focus'],
     keybinding: 'Mod-\\',
+  },
+  'view.toggleFocusMode': {
+    title: 'Toggle focus mode',
+    keywords: ['zen', 'distraction', 'writing', 'typewriter', 'full screen', 'dim'],
+    keybinding: 'Mod-Shift-f',
   },
   'settings.open': {
     id: 'settings.open',

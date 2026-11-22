@@ -289,7 +289,8 @@ export function DailyStream({ target }: DailyStreamProps): ReactElement {
               key={date}
               data-index={index}
               data-print-path={dailyPath(date)}
-              className="border-b border-border py-6"
+              // `reflect-daily-day` is focus mode's hook (focus-mode.css).
+              className="reflect-daily-day border-b border-border py-6"
               onFocusCapture={() => {
                 setFocusedDailyDate(date)
                 setFocusIndex(index)
@@ -320,7 +321,7 @@ export function DailyStream({ target }: DailyStreamProps): ReactElement {
           )
         }}
       </Virtualizer>
-      <div aria-hidden className="h-60" />
+      <div aria-hidden className="reflect-daily-tail h-60" />
     </div>
   )
 }

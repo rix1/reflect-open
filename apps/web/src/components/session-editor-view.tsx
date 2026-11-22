@@ -5,6 +5,8 @@ import type { SelectionHint } from '@meowdown/react'
 import { NoteSaveAlerts } from '@/components/note-save-alerts.tsx'
 import { SuggestedContactCard } from '@/components/suggested-contact-card.tsx'
 import { EditorAiKeymap } from '@/editor/ai-menu/editor-ai-keymap.tsx'
+import { FocusModeNoteExtensions } from '@/focus-mode/editor/focus-mode-note-extensions.tsx'
+import { useMarkdownSyntaxInFocusMode } from '@/focus-mode/use-markdown-syntax-in-focus-mode.ts'
 import { useEditorAiMenu } from '@/editor/ai-menu/use-editor-ai-menu.tsx'
 import { editorBodyWithDefaultBullet } from '@/editor/default-bullet.ts'
 import {
@@ -82,7 +84,7 @@ export function SessionEditorView({
   const editorRevisionRef = useRef(seedRevision)
   const dateFormat = useSetting('dateFormat')
   const timeFormat = useSetting('timeFormat')
-  const editorMarkdownSyntax = useSetting('editorMarkdownSyntax')
+  const editorMarkdownSyntax = useMarkdownSyntaxInFocusMode()
   const editorSpellCheck = useSetting('editorSpellCheck')
   const editorSmoothCaretAnimation = useSetting('editorSmoothCaretAnimation')
   const editorDefaultBullet = useSetting('editorDefaultBullet')
@@ -267,6 +269,7 @@ export function SessionEditorView({
         onExitBoundary={handleExitBoundary}
       >
         <EditorAiKeymap onTrigger={aiMenu.openMenu} />
+        <FocusModeNoteExtensions path={path} />
       </NoteEditor>
     </>
   )
