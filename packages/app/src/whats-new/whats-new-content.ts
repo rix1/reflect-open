@@ -55,6 +55,12 @@ export const WHATS_NEW: Readonly<Record<string, readonly WhatsNewItem[]>> = {
       body: 'Browse shortcuts by category or search by action or key combination.',
       platforms: ['darwin', 'windows', 'linux'],
     },
+    {
+      id: 'today-caret',
+      title: '⌘D puts you at the end of today',
+      body: 'Go to today with ⌘D and the caret waits at the end of today’s note, ready to type.',
+      platforms: ['darwin', 'windows', 'linux'],
+    },
   ],
   '0.22.0': [
     {
@@ -316,11 +322,6 @@ export const WHATS_NEW: Readonly<Record<string, readonly WhatsNewItem[]>> = {
       title: 'Save pages from Safari',
       body: 'Turn on Reflect Capture in Safari Settings to save pages to your daily note.',
       platforms: ['darwin'],
-    },
-    {
-      title: '⌘D puts you at the end of today',
-      body: 'Go to today with ⌘D and the caret waits at the end of today’s note, ready to type.',
-      platforms: ['desktop'],
     },
   ],
 }
