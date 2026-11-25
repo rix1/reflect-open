@@ -55,6 +55,12 @@ export const WHATS_NEW: Readonly<Record<string, readonly WhatsNewItem[]>> = {
       body: 'Browse shortcuts by category or search by action or key combination.',
       platforms: ['darwin', 'windows', 'linux'],
     },
+    {
+      id: 'copy-relative-note-path',
+      title: 'Copy a note’s relative path',
+      body: 'Press ⇧⌥⌘C to copy the note’s path inside the graph, such as notes/plan.md. ⌥⌘C still copies the full path.',
+      platforms: ['darwin'],
+    },
   ],
   '0.22.0': [
     {
