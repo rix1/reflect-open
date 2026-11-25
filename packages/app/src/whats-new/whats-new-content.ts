@@ -55,6 +55,12 @@ export const WHATS_NEW: Readonly<Record<string, readonly WhatsNewItem[]>> = {
       body: 'Browse shortcuts by category or search by action or key combination.',
       platforms: ['darwin', 'windows', 'linux'],
     },
+    {
+      id: 'reveal-note-in-finder',
+      title: 'Reveal notes in Finder',
+      body: 'Press ⌥⌘R, or choose File → Reveal in Finder, to show the note’s file in Finder.',
+      platforms: ['darwin'],
+    },
   ],
   '0.22.0': [
     {
