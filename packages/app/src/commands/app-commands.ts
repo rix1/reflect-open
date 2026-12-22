@@ -1,3 +1,5 @@
+import { PINNED_NOTE_COMMANDS, type PinnedNoteCommandId } from './pinned-note-commands.ts'
+
 export type AppCommandId =
   | 'graph.switch1'
   | 'graph.switch2'
@@ -8,6 +10,7 @@ export type AppCommandId =
   | 'graph.switch7'
   | 'graph.switch8'
   | 'graph.switch9'
+  | PinnedNoteCommandId
   | 'nav.today'
   | 'nav.allNotes'
   | 'nav.tasks'
@@ -121,29 +124,34 @@ export const APP_COMMANDS = {
     title: 'Switch to Graph 6',
     target: 'main-window',
     keywords: graphSwitchKeywords,
-    keybinding: 'Mod-6',
+    // ⌘6 opens a pinned note instead.
+    keybinding: undefined,
   },
   'graph.switch7': {
     id: 'graph.switch7',
     title: 'Switch to Graph 7',
     target: 'main-window',
     keywords: graphSwitchKeywords,
-    keybinding: 'Mod-7',
+    // ⌘7 opens a pinned note instead.
+    keybinding: undefined,
   },
   'graph.switch8': {
     id: 'graph.switch8',
     title: 'Switch to Graph 8',
     target: 'main-window',
     keywords: graphSwitchKeywords,
-    keybinding: 'Mod-8',
+    // ⌘8 opens a pinned note instead.
+    keybinding: undefined,
   },
   'graph.switch9': {
     id: 'graph.switch9',
     title: 'Switch to Graph 9',
     target: 'main-window',
     keywords: graphSwitchKeywords,
-    keybinding: 'Mod-9',
+    // ⌘9 opens a pinned note instead.
+    keybinding: undefined,
   },
+  ...PINNED_NOTE_COMMANDS,
   'nav.today': {
     id: 'nav.today',
     title: 'Go to Today',
