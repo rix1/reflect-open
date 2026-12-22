@@ -152,9 +152,9 @@ export function SessionEditorView({
         registerHandle?.(dailyDate, handle)
       }
       // By default the caret keeps the editor's initial selection (for a
-      // seeded new note, the empty H1, so typing names the note). The request is
-      // consumed only once the attempt is over: a daily-stream row can still
-      // be hidden (unmeasured) when its editor mounts.
+      // seeded new note, the empty H1, so typing names the note). The request
+      // is consumed only once the attempt is over: a daily-stream row can
+      // still be hidden (unmeasured) when its editor mounts.
       const cancelAutoFocus = autoFocus
         ? focusEditorWhenShown(
             handle,

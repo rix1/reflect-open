@@ -41,8 +41,8 @@ export function focusEditorWhenShown(
       return
     }
     handle.focus()
-    // By default the caret lands at the document start. An `end` selection
-    // moves it (and the scroll) to the note's content end.
+    // By default the caret keeps the editor's initial selection. An `end`
+    // selection moves it (and the scroll) to the note's content end.
     if (selection === 'end') {
       handle.setSelection('end')
     }
