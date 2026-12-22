@@ -324,7 +324,7 @@ export const APP_COMMANDS = {
   },
   'view.toggleFocusMode': {
     id: 'view.toggleFocusMode',
-    title: 'Toggle focus mode',
+    title: 'Toggle Focus Mode',
     target: 'main-window',
     keywords: ['zen', 'distraction', 'writing', 'typewriter', 'full screen', 'dim'],
     keybinding: 'Mod-Shift-f',
