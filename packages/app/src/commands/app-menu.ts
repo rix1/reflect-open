@@ -55,6 +55,7 @@ export const APP_MENU_LAYOUT: readonly AppSubmenuLayout[] = [
       separator(),
       command('note.copyPath'),
       command('note.copyDeepLink'),
+      command('note.revealInFinder', 'Reveal in Finder'),
       separator(),
       command('note.print'),
       separator(),

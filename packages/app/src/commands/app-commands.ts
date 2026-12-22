@@ -30,6 +30,7 @@ export type AppCommandId =
   | 'note.attachFile'
   | 'note.copyDeepLink'
   | 'note.copyPath'
+  | 'note.revealInFinder'
   | 'note.print'
   | 'note.random'
   | 'template.insert'
@@ -284,6 +285,14 @@ export const APP_COMMANDS = {
     keywords: ['file', 'absolute', 'filesystem', 'clipboard', 'location'],
     // Finder's Copy-as-Pathname chord.
     keybinding: 'Alt-Mod-c',
+  },
+  'note.revealInFinder': {
+    id: 'note.revealInFinder',
+    title: 'Reveal Note in Finder',
+    target: 'focused-window',
+    keywords: ['file', 'folder', 'show', 'location', 'explorer', 'file manager'],
+    // Zed's Reveal in Finder chord.
+    keybinding: 'Alt-Mod-r',
   },
   'note.print': {
     id: 'note.print',
