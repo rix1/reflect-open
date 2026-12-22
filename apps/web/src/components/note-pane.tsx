@@ -1,4 +1,4 @@
-import { memo, type ReactElement } from 'react'
+import { memo, useRef, type ReactElement } from 'react'
 import { isDaily } from '@reflect/core'
 import { BacklinksPanel } from '@/components/backlinks-panel.tsx'
 import { Loading } from '@/components/loading-screen.tsx'
@@ -23,6 +23,7 @@ interface NotePaneProps {
    * capture, e.g. the mobile daily double-tap).
    */
   autoFocusSelection?: 'start' | 'end' | undefined
+  /** Called once the autofocus attempt is over: focus landed, or it gave up. */
   onAutoFocused?: (() => void) | undefined
   /**
    * Save the editor's selection on the screen's history entry, and start from
@@ -101,6 +102,7 @@ export function NotePaneComponent({
   registerHandle,
   onExitBoundary,
 }: NotePaneProps): ReactElement {
+  const paneRef = useRef<HTMLDivElement>(null)
   const dailyNote = isDaily(path)
   const [session, snapshot] = useNoteSession(path)
 
@@ -136,7 +138,7 @@ export function NotePaneComponent({
   }
 
   return (
-    <div className={cn('relative', className)} aria-label={`Editing ${path}`}>
+    <div ref={paneRef} className={cn('relative', className)} aria-label={`Editing ${path}`}>
       <SessionEditorView
         // Keyed on the session, not the path: a rename moves the session
         // to a new filename, and remounting the editor
@@ -151,6 +153,7 @@ export function NotePaneComponent({
         autoFocusSelection={autoFocusSelection}
         onAutoFocused={onAutoFocused}
         restoreSelection={restoreSelection}
+        paneRef={paneRef}
         gutterClassName={gutterClassName}
         editorClassName={editorClassName}
         dailyDate={dailyDate}

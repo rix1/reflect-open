@@ -1,5 +1,5 @@
 import type { NoteSessionActions } from '@/editor/use-note-session.ts'
-import { useCallback, useMemo, useRef, useState, type ReactElement } from 'react'
+import { useCallback, useMemo, useRef, useState, type ReactElement, type RefObject } from 'react'
 import type { ExitBoundaryHandler, SearchStatus } from '@meowdown/core'
 import type { SelectionHint } from '@meowdown/react'
 import { NoteSaveAlerts } from '@/components/note-save-alerts.tsx'
@@ -9,6 +9,7 @@ import { FocusModeNoteExtensions } from '@/focus-mode/editor/focus-mode-note-ext
 import { useMarkdownSyntaxInFocusMode } from '@/focus-mode/use-markdown-syntax-in-focus-mode.ts'
 import { useEditorAiMenu } from '@/editor/ai-menu/use-editor-ai-menu.tsx'
 import { editorBodyWithDefaultBullet } from '@/editor/default-bullet.ts'
+import { focusEditorWhenShown } from '@/editor/focus-editor-when-shown.ts'
 import {
   registerNoteEditorHandle,
   unregisterNoteEditorHandle,
@@ -45,8 +46,11 @@ interface SessionEditorViewProps {
   dailyNote: boolean
   autoFocus: boolean
   autoFocusSelection: 'start' | 'end'
+  /** Called once the autofocus attempt is over: focus landed, or it gave up. */
   onAutoFocused: (() => void) | undefined
   restoreSelection: boolean
+  /** The pane around the editor: autofocus waits until it is shown. */
+  paneRef: RefObject<HTMLDivElement | null>
   /**
    * Classes for the chrome around the editor (alerts, cards).
    */
@@ -72,6 +76,7 @@ export function SessionEditorView({
   autoFocusSelection,
   onAutoFocused,
   restoreSelection,
+  paneRef,
   gutterClassName,
   editorClassName,
   dailyDate,
@@ -148,17 +153,22 @@ export function SessionEditorView({
       if (dailyDate !== undefined) {
         registerHandle?.(dailyDate, handle)
       }
-      if (autoFocus) {
-        // By default the caret keeps the editor's initial selection (for a
-        // seeded new note, the empty H1, so typing names the note). An `end`
-        // selection moves it and the scroll to the content end.
-        handle.focus()
-        if (autoFocusSelection === 'end') {
-          handle.setSelection('end')
-        }
-        onAutoFocused?.()
-      }
+      // By default the caret keeps the editor's initial selection (for a
+      // seeded new note, the empty H1, so typing names the note). The request
+      // is consumed only once the attempt is over: a daily-stream row can
+      // still be hidden (unmeasured) when its editor mounts.
+      const cancelAutoFocus = autoFocus
+        ? focusEditorWhenShown(
+            handle,
+            autoFocusSelection,
+            () => paneRef.current,
+            () => {
+              onAutoFocused?.()
+            },
+          )
+        : undefined
       return () => {
+        cancelAutoFocus?.()
         // Runs while the handle is still live, so the session can still read
         // the editor's last input.
         if (restoreSelection) {
@@ -186,6 +196,7 @@ export function SessionEditorView({
       onAutoFocused,
       restoreSelection,
       saveSelection,
+      paneRef,
     ],
   )
   const onDocChange = useCallback(() => {
