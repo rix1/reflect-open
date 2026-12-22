@@ -37,9 +37,9 @@ describe('ShortcutsDialog', () => {
     await openDialog()
     const search = page.getByRole('textbox', { name: 'Search shortcuts' })
     await expect.element(search).toHaveFocus()
-    await expect.element(page.getByText('Switch to Graph 1–9')).toBeInTheDocument()
-    await search.fill('graph 7')
-    await expect.element(page.getByText('Switch to Graph 7')).toBeInTheDocument()
+    await expect.element(page.getByText('Switch to Graph 1–5')).toBeInTheDocument()
+    await search.fill('graph 3')
+    await expect.element(page.getByText('Switch to Graph 3')).toBeInTheDocument()
     await search.fill('no such command')
     await expect
       .element(page.getByText('No shortcuts match “no such command”.'))

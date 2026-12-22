@@ -12,14 +12,40 @@ const pinnedKeywords = ['pinned', 'pin', 'shelf', 'favorite'] as const
  * the high digits buy more as one-keystroke access to the Pinned shelf.
  */
 export const PINNED_NOTE_COMMANDS = {
-  'pinned.open1': { title: 'Open pinned note 1', keywords: pinnedKeywords, keybinding: 'Mod-6' },
-  'pinned.open2': { title: 'Open pinned note 2', keywords: pinnedKeywords, keybinding: 'Mod-7' },
-  'pinned.open3': { title: 'Open pinned note 3', keywords: pinnedKeywords, keybinding: 'Mod-8' },
-  'pinned.open4': { title: 'Open pinned note 4', keywords: pinnedKeywords, keybinding: 'Mod-9' },
+  'pinned.open1': {
+    id: 'pinned.open1',
+    title: 'Open Pinned Note 1',
+    target: 'main-window',
+    keywords: pinnedKeywords,
+    keybinding: 'Mod-6',
+  },
+  'pinned.open2': {
+    id: 'pinned.open2',
+    title: 'Open Pinned Note 2',
+    target: 'main-window',
+    keywords: pinnedKeywords,
+    keybinding: 'Mod-7',
+  },
+  'pinned.open3': {
+    id: 'pinned.open3',
+    title: 'Open Pinned Note 3',
+    target: 'main-window',
+    keywords: pinnedKeywords,
+    keybinding: 'Mod-8',
+  },
+  'pinned.open4': {
+    id: 'pinned.open4',
+    title: 'Open Pinned Note 4',
+    target: 'main-window',
+    keywords: pinnedKeywords,
+    keybinding: 'Mod-9',
+  },
 } as const satisfies Readonly<Record<PinnedNoteCommandId, unknown>>
 // (`APP_COMMANDS` spreads these in and checks their shape.)
 
 /**
  * The open-pinned-note command ids, top of the shelf first.
  */
-export const PINNED_NOTE_COMMAND_IDS = Object.keys(PINNED_NOTE_COMMANDS) as PinnedNoteCommandId[]
+export const PINNED_NOTE_COMMAND_IDS: readonly PinnedNoteCommandId[] = Object.values(
+  PINNED_NOTE_COMMANDS,
+).map((command) => command.id)
