@@ -12,10 +12,9 @@ import {
 } from '@/components/ui/dropdown-menu.tsx'
 import { useToday } from '@/lib/use-today.ts'
 import { useFocusedDailyDate } from '@/providers/focused-daily-provider.tsx'
-import { useSettingsService } from '@/providers/settings-provider.tsx'
+import { useSettingsService, useSetting } from '@/providers/settings-provider.tsx'
 import { useRouterState } from '@/routing/router.tsx'
 import { FOCUS_MODE_STATS, formatWritingStat } from './format-writing-stat.ts'
-import { useFocusModeStat } from './use-focus-mode-settings.ts'
 import { useLiveWritingStats } from './use-live-writing-stats.ts'
 
 /**
@@ -29,7 +28,7 @@ export function FocusModeStats(): ReactElement | null {
   const today = useToday()
   const focusedDailyDate = useFocusedDailyDate()
   const stats = useLiveWritingStats(focusedNotePathForRoute(route, today, focusedDailyDate))
-  const selected = useFocusModeStat()
+  const selected = useSetting('focusModeStat')
   const settingsService = useSettingsService()
 
   if (stats === null) {

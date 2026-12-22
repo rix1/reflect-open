@@ -28,6 +28,7 @@ function mountEditor(initial: string): (markdown: string) => void {
     insertMarkdown: noop,
     focus: noop,
     setSelection: noop,
+    getSelection: noop,
     getSelectedText: () => '',
     openSelectionMenu: noop,
     startPendingReplacement: returnFalse,

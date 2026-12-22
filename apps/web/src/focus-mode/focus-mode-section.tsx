@@ -24,17 +24,7 @@ import {
 import { SettingsField } from '@/components/settings/field.tsx'
 import { SettingsSection } from '@/components/settings/section.tsx'
 import { SettingsSwitchField } from '@/components/settings/switch-field.tsx'
-import { useSettingsService } from '@/providers/settings-provider.tsx'
-import {
-  useFocusModeDim,
-  useFocusModeFont,
-  useFocusModeTextSize,
-  useFocusModeFullscreen,
-  useFocusModeLineWidth,
-  useFocusModeMarkdownSyntax,
-  useFocusModeParagraphSpacing,
-  useFocusModeTypewriter,
-} from './use-focus-mode-settings.ts'
+import { useSettingsService, useSetting } from '@/providers/settings-provider.tsx'
 
 interface Option<Value> {
   value: Value
@@ -70,12 +60,12 @@ const MARKDOWN_SYNTAX_OPTIONS: Option<FocusModeMarkdownSyntax>[] = [
  * the View menu or the palette; these settings shape what it does.
  */
 export function FocusModeSection(): ReactElement {
-  const dim = useFocusModeDim()
-  const typewriter = useFocusModeTypewriter()
-  const fullscreen = useFocusModeFullscreen()
-  const lineWidth = useFocusModeLineWidth()
-  const paragraphSpacing = useFocusModeParagraphSpacing()
-  const markdownSyntax = useFocusModeMarkdownSyntax()
+  const dim = useSetting('focusModeDim')
+  const typewriter = useSetting('focusModeTypewriter')
+  const fullscreen = useSetting('focusModeFullscreen')
+  const lineWidth = useSetting('focusModeLineWidth')
+  const paragraphSpacing = useSetting('focusModeParagraphSpacing')
+  const markdownSyntax = useSetting('focusModeMarkdownSyntax')
   const settingsService = useSettingsService()
 
   return (
@@ -165,7 +155,7 @@ function describeTextSize(step: number): string {
  * width. Saved when the drag ends, not on every step.
  */
 function FocusModeTextSizeField(): ReactElement {
-  const saved = useFocusModeTextSize()
+  const saved = useSetting('focusModeTextSize')
   const settingsService = useSettingsService()
   const [draft, setDraft] = useState<number | null>(null)
   const step = draft ?? saved
@@ -208,7 +198,7 @@ function FocusModeTextSizeField(): ReactElement {
  * Return so a half-typed name never reaches the editor.
  */
 function FocusModeFontField(): ReactElement {
-  const saved = useFocusModeFont()
+  const saved = useSetting('focusModeFont')
   const settingsService = useSettingsService()
   const [draft, setDraft] = useState<string | null>(null)
 

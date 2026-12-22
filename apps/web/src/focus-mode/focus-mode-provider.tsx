@@ -15,16 +15,9 @@ import { useRouterState } from '@/routing/router.tsx'
 import { useAppServices, useCoreServices } from '@/services/services-provider.tsx'
 import { fontHasHeavyFace } from './font-heavy-face.ts'
 import { FocusModeStats } from './focus-mode-stats.tsx'
-import {
-  useFocusModeFont,
-  useFocusModeTextSize,
-  useFocusModeFullscreen,
-  useFocusModeLineWidth,
-  useFocusModeParagraphSpacing,
-  useFocusModeTypewriter,
-} from './use-focus-mode-settings.ts'
 import './focus-mode.css'
 import { noop } from '@ocavue/utils'
+import { useSetting } from '@/providers/settings-provider.tsx'
 
 /**
  * Focus mode (⌘⇧F): a writing surface with nothing but the note. Provided
@@ -89,7 +82,7 @@ export function FocusModeProvider({ children }: { children: ReactNode }): ReactE
  * mode itself entered: a window that was already full screen stays that way.
  */
 function FocusModeFullscreen({ active }: { active: boolean }): null {
-  const fullscreenOnEnter = useFocusModeFullscreen()
+  const fullscreenOnEnter = useSetting('focusModeFullscreen')
   const { window: appWindow } = useAppServices()
   const { logger } = useCoreServices()
   const enteredFullscreenRef = useRef(false)
@@ -127,11 +120,11 @@ function FocusModeFullscreen({ active }: { active: boolean }): null {
  * has no bold face of its own.
  */
 function FocusModeRootAttributes({ active }: { active: boolean }): null {
-  const font = useFocusModeFont()
-  const textSize = useFocusModeTextSize()
-  const lineWidth = useFocusModeLineWidth()
-  const paragraphSpacing = useFocusModeParagraphSpacing()
-  const typewriter = useFocusModeTypewriter()
+  const font = useSetting('focusModeFont')
+  const textSize = useSetting('focusModeTextSize')
+  const lineWidth = useSetting('focusModeLineWidth')
+  const paragraphSpacing = useSetting('focusModeParagraphSpacing')
+  const typewriter = useSetting('focusModeTypewriter')
 
   useEffect(() => {
     if (!active) {

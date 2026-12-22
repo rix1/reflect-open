@@ -3,8 +3,8 @@ import { useExtension } from '@meowdown/react'
 import { defineDocChangeHandler } from '@prosekit/core'
 import { useFocusModeActive } from '../focus-mode-provider.tsx'
 import { reportNoteTextChange } from '../note-text-changes.ts'
-import { useFocusModeDim, useFocusModeTypewriter } from '../use-focus-mode-settings.ts'
 import { FocusModeEditorExtensions } from './focus-mode-editor-extensions.tsx'
+import { useSetting } from '@/providers/settings-provider.tsx'
 
 interface FocusModeNoteExtensionsProps {
   /** The note this editor shows, for the writing counter. */
@@ -21,8 +21,8 @@ export function FocusModeNoteExtensions({
   path,
 }: FocusModeNoteExtensionsProps): ReactElement | null {
   const active = useFocusModeActive()
-  const dim = useFocusModeDim()
-  const typewriter = useFocusModeTypewriter()
+  const dim = useSetting('focusModeDim')
+  const typewriter = useSetting('focusModeTypewriter')
 
   const textChanges = useMemo(() => {
     return active
