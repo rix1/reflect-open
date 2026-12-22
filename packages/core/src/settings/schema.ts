@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { TEXT_CAPTURE_PARENT_MAX_LENGTH } from '../capture/text-capture-limits.ts'
 import { isHttpBaseUrl, normalizeOpenAICompatibleBaseUrl } from '../lib/http-url.ts'
 import { isMobilePlatform, type AppPlatform } from '../ports/platform-facts.ts'
+import { focusModeSettingsShape } from './focus-mode-schema.ts'
 
 /**
  * The user-settings schema. Rust persists an opaque JSON object in the OS
@@ -527,6 +528,7 @@ export const settingsSchema = z.looseObject({
   editorSelectionAiButton: editorSelectionAiButtonSchema,
   editorTextSize: editorTextSizeSchema,
   editorFullWidth: editorFullWidthSchema,
+  ...focusModeSettingsShape,
   sidebarWidth: sidebarWidthSchema,
   contextSidebarWidth: contextSidebarWidthSchema,
   semanticSearchEnabled: semanticSearchEnabledSchema,
