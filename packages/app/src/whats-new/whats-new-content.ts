@@ -55,6 +55,12 @@ export const WHATS_NEW: Readonly<Record<string, readonly WhatsNewItem[]>> = {
       body: 'Browse shortcuts by category or search by action or key combination.',
       platforms: ['darwin', 'windows', 'linux'],
     },
+    {
+      id: 'focus-mode',
+      title: 'Focus mode',
+      body: 'Press ⌘⇧F to hide everything but the note, fade all but the sentence you are writing, and keep your line in the middle of the screen, with a live word count in the corner. Tune it in Settings → Focus mode.',
+      platforms: ['darwin', 'windows', 'linux'],
+    },
   ],
   '0.22.0': [
     {
@@ -233,12 +239,6 @@ export const WHATS_NEW: Readonly<Record<string, readonly WhatsNewItem[]>> = {
       id: 'cli-tasks',
       title: 'Tasks in the CLI',
       body: 'Agents can now run `reflect tasks` to list your open tasks. Set it up in Settings → Agents.',
-      platforms: ['darwin', 'windows', 'linux'],
-    },
-    {
-      id: 'focus-mode',
-      title: 'Focus mode',
-      body: 'Press ⌘⇧F to hide everything but the note, fade all but the sentence you are writing, and keep your line in the middle of the screen, with a live word count in the corner. Tune it in Settings → Focus mode.',
       platforms: ['darwin', 'windows', 'linux'],
     },
   ],
