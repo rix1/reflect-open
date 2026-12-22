@@ -278,7 +278,9 @@ export const APP_COMMANDS = {
     keybinding: 'Alt-Mod-c',
   },
   'note.copyRelativePath': {
-    title: 'Copy relative note path',
+    id: 'note.copyRelativePath',
+    title: 'Copy Relative Note Path',
+    target: 'focused-window',
     keywords: ['file', 'name', 'filename', 'relative', 'clipboard', 'cli', 'agent'],
     keybinding: 'Mod-Shift-c',
   },
