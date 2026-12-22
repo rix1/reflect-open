@@ -31,6 +31,7 @@ export type AppCommandId =
   | 'note.copyDeepLink'
   | 'note.copyPath'
   | 'note.revealInFinder'
+  | 'note.copyRelativePath'
   | 'note.print'
   | 'note.random'
   | 'template.insert'
@@ -293,6 +294,13 @@ export const APP_COMMANDS = {
     keywords: ['file', 'folder', 'show', 'location', 'explorer', 'file manager'],
     // Zed's Reveal in Finder chord.
     keybinding: 'Alt-Mod-r',
+  },
+  'note.copyRelativePath': {
+    id: 'note.copyRelativePath',
+    title: 'Copy Relative Note Path',
+    target: 'focused-window',
+    keywords: ['file', 'name', 'filename', 'relative', 'clipboard', 'cli', 'agent'],
+    keybinding: 'Mod-Shift-c',
   },
   'note.print': {
     id: 'note.print',
